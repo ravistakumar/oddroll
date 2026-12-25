@@ -1,0 +1,13 @@
+{
+  "name": "Let sleeping dogs lie",
+  "line": "The biscuits are right next to his nose.",
+  "story": "Two hungry cats creep up to the biscuit tin. Take one more, or tiptoe away?",
+  "dice": [{ "name": "Biscuits", "color": "#b5541c", "faces": [1, 2, 2, 3, 4, "dog"] }],
+  "players": ["Pickle", "Mustard"],
+  "play": "push",
+  "bust": "dog",
+  "max_rolls": 6,
+  "score": "sum",
+  "win": { "by": "rounds", "rounds": 5, "first_to": 3, "ties": "nobody" },
+  "claims": [{ "favors": "Mustard" }]
+}

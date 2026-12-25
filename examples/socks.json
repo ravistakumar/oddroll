@@ -1,0 +1,14 @@
+{
+  "name": "The sock drawer",
+  "line": "It is dark, it is Monday, and you own one fish.",
+  "story": "Grab four things from the drawer. You may put some back and grab again, once. The most matching things win.",
+  "dice": [{ "name": "Drawer", "color": "#7a3b9a", "faces": ["sock", "sock", "sock", "bone", "bone", "fish"], "count": 4 }],
+  "players": ["Early bird", "Night owl"],
+  "play": "reroll",
+  "rerolls": 1,
+  "score": "matches",
+  "points": {},
+  "bonus": [{ "show": ["fish", "fish"], "points": 2 }],
+  "win": { "by": "rounds", "rounds": 5, "first_to": 2, "ties": "nobody" },
+  "claims": ["nearly fair"]
+}

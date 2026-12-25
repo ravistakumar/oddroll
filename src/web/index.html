@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>oddroll: strange dice with the true odds</title>
+<meta name="description" content="Ask any AI for strange dice and the game that goes with them, with the true odds. Play, then print the paper dice, free.">
+<meta property="og:title" content="Pick a die. I will politely take another.">
+<meta property="og:description" content="Ask any AI for strange dice and the game that goes with them, with the true odds. Free, works with any chatbot.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cg transform='rotate(-9 16 16)'%3E%3Crect x='3' y='3' width='26' height='26' rx='5' fill='%23d8412f'/%3E%3Crect x='7' y='6.500' width='18' height='17' rx='3' fill='%23fffaf3'/%3E%3Cpath d='M12 11.500c0-4 8-4 8 0 0 3-4 2.500-4 5M16 20v.2' fill='none' stroke='%2333102f' stroke-width='2.600' stroke-linecap='round'/%3E%3C/g%3E%3C/svg%3E">
+<style>/*STYLE*/</style>
+</head>
+<body>
+<main id="room">
+  <header><h1>oddroll</h1><p>Ask any AI for strange dice and a game to go with them. Get the true odds, then print the dice.</p></header>
+  <div id="scene">
+  <div id="host" aria-hidden="true"><svg viewBox="0 0 200 172"><g id="cat">
+    <path d="M40 18 76 40 124 40 160 18 166 84C166 128 138 150 100 150 62 150 34 128 34 84Z" fill="#33102f"/>
+    <path d="m48 34 18 11-15 13ZM152 34l-18 11 15 13Z" fill="#a4476b"/>
+    <ellipse cx="100" cy="112" rx="34" ry="24" fill="#5a2c54"/>
+    <g id="open"><ellipse cx="72" cy="80" rx="17" ry="18" fill="#fffaf3"/><ellipse cx="128" cy="80" rx="17" ry="18" fill="#fffaf3"/><g id="pupils" fill="#33102f"><circle cx="72" cy="82" r="8.500"/><circle cx="128" cy="82" r="8.500"/><circle cx="75" cy="78" r="2.800" fill="#fffaf3"/><circle cx="131" cy="78" r="2.800" fill="#fffaf3"/></g></g>
+    <path id="shut" d="M56 84q16-18 32 0M112 84q16-18 32 0" fill="none" stroke="#fffaf3" stroke-width="5" stroke-linecap="round"/>
+    <path d="M92 98h16l-8 9Z" fill="#f4a29a"/><path id="smile" d="M100 107v6q-10 11-19 3M100 113q10 11 19 3" fill="none" stroke="#fffaf3" stroke-width="4" stroke-linecap="round"/><path id="frown" d="M86 122q14-12 28 0" fill="none" stroke="#fffaf3" stroke-width="4" stroke-linecap="round"/>
+    <path d="M22 96l30 6M20 114l32-4M178 96l-30 6M180 114l-32-4" stroke="#fffaf3" stroke-opacity=".75" stroke-width="2.500" stroke-linecap="round"/>
+    <path d="M100 150 72 138v28ZM100 150l28-12v28Z" fill="#d8412f"/><circle cx="100" cy="151" r="8" fill="#a82a1c"/></g>
+    <g id="paws" fill="#33102f"><rect x="14" y="146" width="44" height="30" rx="15"/><rect x="142" y="146" width="44" height="30" rx="15"/><path d="M29 172v-9M43 172v-9M157 172v-9M171 172v-9" stroke="#fffaf3" stroke-opacity=".6" stroke-width="2.500" stroke-linecap="round"/></g>
+  </svg></div>
+  <div id="say" role="status" aria-live="polite"><p></p></div>
+  <canvas id="table" aria-hidden="true"></canvas>
+  <div id="spots"></div>
+  <div id="cards"></div>
+  <div id="controls"><div id="moves"></div><button id="odds" aria-expanded="false" aria-controls="truth">The true odds</button><button id="sound" class="round" aria-label="Turn the sound off"></button></div>
+  </div>
+  <aside id="truth" aria-label="The true odds" hidden><div id="top"><h2>The true odds</h2><button id="close" class="round" aria-label="Close the odds"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div><div id="more" tabindex="0"><div id="facts"></div>
+    <section id="race"><h3>Don't believe it? Roll 1000 times</h3><button id="run">Play 1000 games</button><svg id="chart" viewBox="0 0 400 180" role="img" aria-label="How the share of wins settles down"></svg><p id="tally" aria-live="off"></p></section></div>
+  </aside>
+</main>
+<nav id="shelf" aria-label="Example games"></nav>
+<div id="steps">
+  <section>
+    <h2><b>1</b>What is your game about?</h2>
+    <div class="switch" role="radiogroup" aria-label="Start new or change this game"><label><input type="radio" name="mode" value="new" checked><span>A new game</span></label><label><input type="radio" name="mode" value="change"><span>Change this one</span></label></div>
+    <textarea id="wish" rows="2" maxlength="600" aria-label="Your idea"></textarea>
+    <button id="copy" class="main">Copy it for my AI</button>
+    <p class="hint">Paste it into <a href="https://chatgpt.com/" target="_blank" rel="noopener">ChatGPT</a>, <a href="https://claude.ai/new" target="_blank" rel="noopener">Claude</a>, <a href="https://gemini.google.com/app" target="_blank" rel="noopener">Gemini</a> or any other chatbot.</p>
+  </section>
+  <section>
+    <h2><b>2</b>Bring back the answer</h2>
+    <textarea id="answer" rows="4" spellcheck="false" aria-label="Your AI's answer" placeholder="Paste your AI's whole answer here"></textarea>
+    <div id="trouble" role="alert" hidden><h3></h3><ul></ul><button id="fix">Copy a fix request for my AI</button></div>
+    <p class="hint" id="checked">oddroll counts every possible roll and checks what your AI promised.</p>
+  </section>
+  <section>
+    <h2><b>3</b>Make the dice</h2>
+    <p class="hint first">Heavy paper, scissors and glue. The rules and the odds are printed too.</p>
+    <p id="unready" hidden>This game still needs a fix.</p>
+    <button id="print" class="main">Print the dice</button>
+    <button id="share">Copy the link</button>
+    <p class="hint">Paper dice are never perfectly fair. Play for beans, points or dares.</p>
+  </section>
+</div>
+<div id="paper" aria-hidden="true"></div>
+<div id="toast" role="status"></div>
+<script type="module">/*SCRIPT*/</script>
+</body>
+</html>

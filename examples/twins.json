@@ -1,0 +1,15 @@
+{
+  "name": "The odd twins",
+  "line": "They look nothing alike. The dice can't tell.",
+  "story": "One of you gets two ordinary dice. The other gets these two strange ones. Who has it better?",
+  "dice": [
+    { "name": "Normal", "color": "#28407a", "faces": [1, 2, 3, 4, 5, 6], "count": 2 },
+    { "name": "Shorty", "color": "#0b8576", "faces": [1, 2, 2, 3, 3, 4] },
+    { "name": "Lanky", "color": "#d8412f", "faces": [1, 3, 4, 5, 6, 8] }
+  ],
+  "players": [{ "name": "Plain Jane", "rolls": ["Normal"] }, { "name": "Odd Bob", "rolls": ["Shorty", "Lanky"] }],
+  "play": "roll",
+  "score": "sum",
+  "win": { "by": "rounds", "rounds": 5, "first_to": 3, "ties": "again" },
+  "claims": ["fair"]
+}

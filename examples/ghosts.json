@@ -1,0 +1,17 @@
+{
+  "name": "Midnight in the pumpkin patch",
+  "line": "One more star. What could go wrong?",
+  "story": "Count stars until you feel brave enough to stop. If a ghost turns up, you run home with nothing.",
+  "dice": [
+    { "name": "Sky", "color": "#28407a", "faces": [1, 1, "star", "star", "moon", "ghost"] },
+    { "name": "Ground", "color": "#c4560e", "faces": [0, 1, 1, 2, 3, "ghost"] }
+  ],
+  "players": ["Brave Bea", "Careful Carl"],
+  "play": "push",
+  "bust": ["ghost"],
+  "max_rolls": 5,
+  "score": "sum",
+  "points": { "star": 2, "moon": 5 },
+  "bonus": [{ "show": ["moon", 3], "points": 5 }],
+  "win": { "by": "points", "rounds": 2, "ties": "nobody" }
+}

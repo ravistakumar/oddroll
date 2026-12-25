@@ -1,0 +1,16 @@
+{
+  "name": "After you, I insist",
+  "line": "Such good manners. So suspicious.",
+  "story": "Four dice. Take any one you like. Your host will politely take another.",
+  "dice": [
+    { "name": "Tomato", "color": "#d8412f", "faces": [0, 0, 4, 4, 4, 4] },
+    { "name": "Plum", "color": "#6a3fa8", "faces": [3, 3, 3, 3, 3, 3] },
+    { "name": "Teal", "color": "#0b8576", "faces": [2, 2, 2, 2, 6, 6] },
+    { "name": "Mustard", "color": "#c97a00", "faces": [1, 1, 1, 5, 5, 5] }
+  ],
+  "players": ["You", "Your host"],
+  "play": "pick",
+  "score": "sum",
+  "win": { "by": "rounds", "rounds": 5, "first_to": 3, "ties": "again" },
+  "claims": ["loop", { "favors": "Your host" }]
+}

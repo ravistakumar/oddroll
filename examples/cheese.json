@@ -1,0 +1,15 @@
+{
+  "name": "The great cheese robbery",
+  "line": "The cat has claws. The mouse has a plan.",
+  "story": "The cat grabs a lot or nothing at all. The mouse nibbles a little every time, and slips away with every tie.",
+  "dice": [
+    { "name": "Claws", "color": "#33384d", "faces": [0, 0, 2, "cat", "cat", "cat"] },
+    { "name": "Nibbles", "color": "#c97a00", "faces": [1, 1, 1, "cheese", "cheese", "mouse"] }
+  ],
+  "players": [{ "name": "Cat", "rolls": ["Claws"] }, { "name": "Mouse", "rolls": ["Nibbles"] }],
+  "play": "roll",
+  "score": "sum",
+  "points": { "cat": 3, "cheese": 2, "mouse": 5 },
+  "win": { "by": "rounds", "rounds": 5, "first_to": 3, "ties": "Mouse" },
+  "claims": ["fair"]
+}

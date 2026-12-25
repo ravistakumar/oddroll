@@ -1,0 +1,16 @@
+{
+  "name": "Not my turn to do the dishes",
+  "line": "Three rounds. One sponge.",
+  "story": "Everyone rolls the same two dice and adds up points. A spoon and a drop together mean a soapy disaster. The winner skips the dishes.",
+  "dice": [
+    { "name": "Sink", "color": "#1f6f9c", "faces": [1, 2, 3, 4, "drop", "drop"] },
+    { "name": "Table", "color": "#a8323e", "faces": [2, 2, 5, "spoon", "spoon", "crown"] }
+  ],
+  "players": ["Mum", "Dad", "The baby"],
+  "play": "roll",
+  "score": "sum",
+  "points": { "drop": 1, "spoon": 1, "crown": 7 },
+  "bonus": [{ "show": ["drop", "spoon"], "points": -5 }],
+  "win": { "by": "points", "rounds": 3, "ties": "again" },
+  "claims": ["fair"]
+}

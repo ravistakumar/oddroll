@@ -1,0 +1,15 @@
+{
+  "name": "Who goes first?",
+  "line": "Ends the argument. Starts the game.",
+  "story": "Three dice with eighteen different numbers. Each of you takes one, and there is never a tie.",
+  "dice": [
+    { "name": "Moss", "color": "#3f7d20", "faces": [1, 5, 10, 11, 13, 17] },
+    { "name": "Berry", "color": "#b8246d", "faces": [3, 4, 7, 12, 15, 16] },
+    { "name": "Ink", "color": "#28407a", "faces": [2, 6, 8, 9, 14, 18] }
+  ],
+  "players": [{ "name": "Ana", "rolls": ["Moss"] }, { "name": "Ben", "rolls": ["Berry"] }, { "name": "Cleo", "rolls": ["Ink"] }],
+  "play": "roll",
+  "score": "sum",
+  "win": { "by": "rounds", "rounds": 1, "ties": "again" },
+  "claims": ["fair"]
+}
