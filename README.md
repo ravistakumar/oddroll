@@ -2,6 +2,8 @@
 
 **Ask any AI for strange dice and the game that goes with them, with the true odds.**
 
+**[Open oddroll](https://ravistakumar.github.io/oddroll/)** on your phone or computer. Nothing to install, no account.
+
 ![A polite cat in a bow tie offers four strange dice. You pick one, the cat picks another and wins. The page shows that the dice beat each other in a loop, catches a game that claims to be fair but isn't, and prints dice to cut out](docs/demo.gif)
 
 Pick any die you like. The cat politely takes another one, and wins 64 games out of 81. Whichever die you pick, one of the others beats it.
@@ -12,10 +14,12 @@ A raccoon that steals Grandma's pies. A dice game about your class trip. A fair 
 
 ## Make one
 
-1. Open [`oddroll.html`](oddroll.html) here on GitHub, press the download button at the top right of the file, and open the saved file in your browser. It is the whole app, and it works offline.
+1. [Open oddroll](https://ravistakumar.github.io/oddroll/).
 2. Say what your game is about and press **Copy it for my AI**. Paste that into ChatGPT, Claude, Gemini or any other chatbot.
 3. Paste the answer back. If the odds don't match what your AI promised, press the button for a fix request and paste it into the same chat.
 4. Play against the cat. Then print the dice and the rules.
+
+The whole app is one file, so you can also keep it: open [`oddroll.html`](oddroll.html) here on GitHub, press the download button, and open the saved file. It works offline.
 
 oddroll itself sends nothing anywhere: the only thing that sees your idea is the chatbot you paste it into.
 
