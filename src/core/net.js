@@ -15,14 +15,16 @@ export function tabShape({ cell, side }, slope = 0.18) { const c = corners(CELLS
 
 // Folds the net into a cube, 1 unit wide and printed side out. Gives each cell its corner points in space,
 // in the order top left, top right, bottom right, bottom left. x is right, y is up the page, z is towards the reader.
-export function fold() {
+// "part" stops the folding on the way: 0 is the flat sheet and 1 the finished cube.
+export function fold(part = 1) {
   const flat = ([x, y]) => [x - 1.5, 1.5 - y, 0.5], sub = (a, b) => a.map((v, i) => v - b[i]), dot = (a, b) => a.reduce((s, v, i) => s + v * b[i], 0), cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
   const turn = (p, at, axis) => { const v = sub(p, at), c = cross(axis, v), d = dot(axis, v); return at.map((o, i) => o + c[i] + axis[i] * d); }; // 90 degrees around an edge
+  const a90 = (part * Math.PI) / 2, bend = part === 1 ? turn : (p, at, axis) => { const v = sub(p, at), q = sub(turn(p, at, axis), at), d = dot(axis, v); return at.map((o, i) => o + axis[i] * d + (v[i] - axis[i] * d) * Math.cos(a90) + (q[i] - axis[i] * d) * Math.sin(a90)); };
   const place = CELLS.map((c) => corners(c).map(flat)), kids = (i) => FOLDS.filter(([a]) => a === i).flatMap(([, b]) => [b, ...kids(b)]);
   for (const [a, b] of [...FOLDS].reverse()) { // the outermost folds first
     const A = corners(CELLS[a]).map(flat), B = corners(CELLS[b]).map(flat), hinge = A.filter((p) => B.some((q) => dot(sub(p, q), sub(p, q)) < 1e-9)); let axis = sub(hinge[1], hinge[0]);
     const mid = B.reduce((s, p) => s.map((v, i) => v + p[i] / 4), [0, 0, 0]); if (turn(mid, hinge[0], axis)[2] > 0.5) axis = axis.map((v) => -v); // fold away from the reader
-    for (const k of [b, ...kids(b)]) place[k] = place[k].map((p) => turn(p, hinge[0], axis));
+    for (const k of [b, ...kids(b)]) place[k] = place[k].map((p) => bend(p, hinge[0], axis));
   }
   return place;
 }

@@ -13,7 +13,7 @@
 </head>
 <body>
 <main id="room">
-  <header><h1>oddroll</h1><p>Ask any AI for strange dice and a game to go with them. Get the true odds, then print the dice.</p></header>
+  <header><h1>oddroll</h1><p>Make strange dice, or ask any AI for some. See the true odds, play the cat and print your dice.</p></header>
   <div id="scene">
   <div id="host" aria-hidden="true"><svg viewBox="0 0 200 172"><g id="cat">
     <path d="M40 18 76 40 124 40 160 18 166 84C166 128 138 150 100 150 62 150 34 128 34 84Z" fill="#33102f"/>
@@ -30,7 +30,15 @@
   <canvas id="table" aria-hidden="true"></canvas>
   <div id="spots"></div>
   <div id="cards"></div>
-  <div id="controls"><div id="moves"></div><button id="odds" aria-expanded="false" aria-controls="truth">The true odds</button><button id="sound" class="round" aria-label="Turn the sound off"></button></div>
+  <div id="controls"><div id="moves"></div><button id="make">Make your own dice</button><button id="odds" aria-expanded="false" aria-controls="truth">True odds</button><button id="sound" class="round" aria-label="Turn the sound off"></button></div>
+  <div id="bench" role="group" aria-label="Make your own dice" hidden>
+    <div id="balance"><p role="status"><b></b><b></b></p><div class="bar"><i></i><i></i></div><small><span>Chance to win a game. </span><span></span></small></div>
+    <div class="net" role="group"></div><div class="net" role="group"></div>
+    <div id="pick"><div id="numbers" role="group" aria-label="Put a number on this face"></div><div id="pictures" role="group" aria-label="Put a picture on this face"></div>
+      <div id="worth"><button id="less" class="round" aria-label="One less"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button><p role="status"></p><button id="more1" class="round" aria-label="One more"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg></button></div>
+      <div id="paints" role="group" aria-label="Color of this die"></div></div>
+    <div id="done"><button id="leave" class="round" aria-label="Close without playing"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button><button id="plain" class="round" aria-label="Start again with two plain dice"><svg viewBox="0 0 24 24"><path d="M5 12a7.500 7.500 0 1 0 2.500-5.500L5 9M5 4v5h5"/></svg></button><button id="surprise">Surprise me</button><button id="play" class="main">Play the cat</button></div>
+  </div>
   </div>
   <aside id="truth" aria-label="The true odds" hidden><div id="top"><h2>The true odds</h2><button id="close" class="round" aria-label="Close the odds"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div><div id="more" tabindex="0"><div id="facts"></div>
     <section id="race"><h3>Don't believe it? Roll 1000 times</h3><button id="run">Play 1000 games</button><svg id="chart" viewBox="0 0 400 180" role="img" aria-label="How the share of wins settles down"></svg><p id="tally" aria-live="off"></p></section></div>
@@ -42,12 +50,14 @@
     <h2><b>1</b>What is your game about?</h2>
     <div class="switch" role="radiogroup" aria-label="Start new or change this game"><label><input type="radio" name="mode" value="new" checked><span>A new game</span></label><label><input type="radio" name="mode" value="change"><span>Change this one</span></label></div>
     <textarea id="wish" rows="2" maxlength="600" aria-label="Your idea"></textarea>
-    <button id="copy" class="main">Copy it for my AI</button>
-    <p class="hint">Paste it into <a href="https://chatgpt.com/" target="_blank" rel="noopener">ChatGPT</a>, <a href="https://claude.ai/new" target="_blank" rel="noopener">Claude</a>, <a href="https://gemini.google.com/app" target="_blank" rel="noopener">Gemini</a> or any other chatbot.</p>
+    <p class="hint">Ask your AI. This copies your request and opens the chat, ready to paste.</p>
+    <div class="chats"><a data-chat href="https://chatgpt.com/" target="_blank" rel="noopener">ChatGPT</a><a data-chat href="https://claude.ai/new" target="_blank" rel="noopener">Claude</a><a data-chat href="https://gemini.google.com/app" target="_blank" rel="noopener">Gemini</a></div>
+    <button id="copy" class="quiet">Use another AI: just copy it</button>
   </section>
   <section>
     <h2><b>2</b>Bring back the answer</h2>
-    <textarea id="answer" rows="4" spellcheck="false" aria-label="Your AI's answer" placeholder="Paste your AI's whole answer here"></textarea>
+    <button id="paste" class="main" data-paste>Paste the answer</button>
+    <textarea id="answer" rows="2" spellcheck="false" aria-label="Your AI's answer" placeholder="or paste it here yourself"></textarea>
     <div id="trouble" role="alert" hidden><h3></h3><ul></ul><button id="fix">Copy a fix request for my AI</button></div>
     <p class="hint" id="checked">oddroll counts every possible roll and checks what your AI promised.</p>
   </section>
@@ -56,11 +66,13 @@
     <p class="hint first">Heavy paper, scissors and glue. The rules and the odds are printed too.</p>
     <p id="unready" hidden>This game still needs a fix.</p>
     <button id="print" class="main">Print the dice</button>
-    <button id="share">Copy the link</button>
+    <button id="share">Share it</button>
     <p class="hint">Paper dice are never perfectly fair. Play for beans, points or dares.</p>
+    <button id="forget" class="quiet" hidden>Forget my dice on this device</button>
   </section>
 </div>
 <div id="paper" aria-hidden="true"></div>
+<div id="back" role="status" hidden><p><b>Got your answer?</b> Copy all of it in the chat, then:</p><button data-paste>Paste it</button><button id="later" aria-label="Not now">✕</button></div>
 <div id="toast" role="status"></div>
 <script type="module">/*SCRIPT*/</script>
 </body>

@@ -21,7 +21,7 @@ function readJson(input) {
 const text = (v, max) => (typeof v === "string" || typeof v === "number" ? String(v).slice(0, 2000).replace(/[\u0000-\u001f\u007f\u202a-\u202e\u2066-\u2069]/g, " ").trim().slice(0, max) : "");
 const obj = (v) => (v && typeof v === "object" && !Array.isArray(v) ? v : null);
 const same = (a, b) => a.toLowerCase() === b.toLowerCase();
-const distance = (a, b) => Math.hypot(...[1, 3, 5].map((i) => parseInt(a.slice(i, i + 2), 16) - parseInt(b.slice(i, i + 2), 16)));
+export const distance = (a, b) => Math.hypot(...[1, 3, 5].map((i) => parseInt(a.slice(i, i + 2), 16) - parseInt(b.slice(i, i + 2), 16)));
 
 export function parseRecipe(input) {
   const raw = readJson(input), problems = [], say = (p) => { if (problems.length < 12) problems.push(p); };
@@ -109,11 +109,11 @@ export function parseRecipe(input) {
   // What the recipe says about itself. The report compares it with the real odds.
   const player = (v) => r.players.find((p) => same(p.name, text(v, 14)))?.name, die = (v) => r.dice.find((d) => same(d.name, text(v, 12)))?.name;
   r.claims = list(raw.claims, '"claims"', 8).map((c) => {
-    if (typeof c === "string") { const t = text(c, 30).toLowerCase(); if (["fair", "nearly fair", "loop"].includes(t)) return t; } const o = obj(c);
+    if (typeof c === "string") { const t = text(c, 30).toLowerCase(); if (["fair", "nearly fair", "loop", "rigged"].includes(t)) return t; } const o = obj(c);
     if (o && o.favors !== undefined && player(o.favors)) return { favors: player(o.favors) };
     if (o && Array.isArray(o.beats) && o.beats.length === 2 && o.beats.every(die)) return { beats: o.beats.map(die) };
     if (o && Array.isArray(o.chance) && player(o.chance[0]) && /^\d{1,6}\/[1-9]\d{0,5}$/.test(text(o.chance[1], 20))) return { chance: [player(o.chance[0]), text(o.chance[1], 20)] };
-    say(`A claim should be "fair", "nearly fair", "loop", { "favors": "a player" }, { "beats": ["a die", "a die"] } or { "chance": ["a player", "7/12"] }.`); return null;
+    say(`A claim should be "fair", "nearly fair", "loop", "rigged", { "favors": "a player" }, { "beats": ["a die", "a die"] } or { "chance": ["a player", "7/12"] }.`); return null;
   }).filter(Boolean);
   if (goal && !r.claims.includes(goal) && !(goal === "fair" && r.play === "pick")) r.claims.push(goal);
   const words = [r.name, r.line, r.story, ...r.players.map((p) => p.name), ...r.dice.map((d) => d.name)].join(" ");

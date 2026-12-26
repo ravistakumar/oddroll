@@ -57,8 +57,16 @@ export function makeTable(canvas, { sound = () => {} } = {}) {
   const poly = (pts) => { x.beginPath(); pts.forEach((p, i) => (i ? x.lineTo(...p) : x.moveTo(...p))); x.closePath(); };
   const hull = (pts) => { const p = [...pts].sort((a, b) => a[0] - b[0] || a[1] - b[1]), half = (l) => { const o = []; for (const q of l) { while (o.length > 1 && (o.at(-1)[0] - o.at(-2)[0]) * (q[1] - o.at(-2)[1]) - (o.at(-1)[1] - o.at(-2)[1]) * (q[0] - o.at(-2)[0]) <= 0) o.pop(); o.push(q); } o.pop(); return o; }; return [...half(p), ...half(p.reverse())]; };
   const pose = (d) => ({ p: d.p, m: d.m, s: (d.scale ?? 1) });
-  function shadow(d) { const { p, m, s } = pose(d), pts = CUBE.flat().map((c) => { const r = apply(m, c), z = p[2] + r[2] * s; return at([p[0] + r[0] * s + z * 0.42, p[1] + r[1] * s - z * 0.1, 0]); }); poly(hull(pts)); x.fillStyle = `rgba(51,16,47,${0.24 / (1 + Math.max(0, p[2] - 0.5) * 0.35)})`; x.fill(); }
+  function shadow(d) { const { p, m, s } = pose(d), pts = (d.sheet ?? CUBE).flat().map((c) => { const r = apply(m, c), z = p[2] + r[2] * s; return at([p[0] + r[0] * s + z * 0.42, p[1] + r[1] * s - z * 0.1, 0]); }); poly(hull(pts)); x.fillStyle = `rgba(51,16,47,${(0.24 * (d.sheet ? d.folded : 1)) / (1 + Math.max(0, p[2] - 0.5) * 0.35)})`; x.fill(); }
+  // A die that is still being folded: the far parts first, and plain paper where you see the inside.
+  function sheet(d) {
+    const { p, m, s } = pose(d), mid = (q) => q.reduce((a, v) => a.map((o, j) => o + v[j] / 4), [0, 0, 0]);
+    d.sheet.map((c, i) => { const q = c.map((v) => apply(m, v)); return { q, i, far: dot(mid(q), EYE), n: cross(sub(q[1], q[0]), sub(q[0], q[3])) }; }).sort((a, b) => a.far - b.far).forEach(({ q: r, i, n }) => {
+      const q = r.map((v) => at([p[0] + v[0] * s, p[1] + v[1] * s, p[2] + v[2] * s])), front = dot(n, EYE) > 0; if (front) { x.save(); x.transform((q[1][0] - q[0][0]) / 100, (q[1][1] - q[0][1]) / 100, (q[3][0] - q[0][0]) / 100, (q[3][1] - q[0][1]) / 100, q[0][0], q[0][1]); drawFace(x, d.def.faces[CELLS[i].face], d.def); x.restore(); }
+      poly(q); x.fillStyle = front ? `rgba(51,16,47,${Math.max(0, 0.34 - dot(n, LIGHT) * 0.38)})` : "#efe4da"; x.fill(); x.lineJoin = "round"; x.lineWidth = Math.max(1.5, unitPx * s * 0.035); x.strokeStyle = d.def.color; x.stroke(); });
+  }
   function die(d) {
+    if (d.sheet) { sheet(d); return; }
     const { p, m, s } = pose(d); x.globalAlpha = d.alpha ?? 1;
     if (d.ring) { const o = [[-0.62, -0.62], [0.62, -0.62], [0.62, 0.62], [-0.62, 0.62]].map(([a, b]) => at([p[0] + a * s, p[1] + b * s, 0])); poly(o); x.setLineDash([unitPx * 0.12, unitPx * 0.1]); x.lineWidth = Math.max(2, unitPx * 0.05); x.strokeStyle = INK; x.stroke(); x.setLineDash([]); }
     CUBE.forEach((c, i) => { const n = apply(m, NORMAL[i]); if (dot(n, EYE) <= 0.001) return; const q = c.map((v) => { const r = apply(m, v); return at([p[0] + r[0] * s, p[1] + r[1] * s, p[2] + r[2] * s]); });
@@ -67,6 +75,7 @@ export function makeTable(canvas, { sound = () => {} } = {}) {
     x.globalAlpha = 1;
   }
   function move(now) { for (const d of dice) { const a = d.act; if (!a) continue; const t = (now - a.start) / 1000; if (t < 0) continue;
+    if (a.fold) { const u = Math.min(1, t / a.long), e = u * u * (3 - 2 * u); d.scale = a.s0 + (a.s1 - a.s0) * e; d.m = lying(0, a.twist * e); d.sheet = fold(e); d.folded = e; d.p[2] = -Math.min(...d.sheet.flat().map((c) => c[2])) * d.scale; if (u === 1) { d.sheet = null; d.act = null; sound(0.45); a.done(); } continue; }
     if (a.frames) { while (a.hits.length && a.hits[0].t <= t) sound(a.hits.shift().loud); const i = Math.min(a.frames.length - 1, t * 60), f = a.frames[Math.floor(i)], g = a.frames[Math.min(a.frames.length - 1, Math.floor(i) + 1)], u = i % 1; d.m = f.m; d.p = f.p.map((v, j) => (v + (g.p[j] - v) * u) * d.scale + a.to[j]); d.alpha = 1; if (i >= a.frames.length - 1) { d.act = null; a.done(); } }
     else { const u = Math.min(1, t / a.long), e = u * u * (3 - 2 * u); d.p = [0, 1, 2].map((j) => a.from[j] + (a.to[j] - a.from[j]) * e); d.p[2] += a.high * 4 * u * (1 - u); d.m = u < 1 ? tidy(mul(spin(a.turn * e), a.m0.map((r, i) => r.map((v, j) => v + (a.m1[i][j] - v) * e)))) : a.m1; d.scale = a.s0 + (a.s1 - a.s0) * e; if (u === 1) { d.act = null; if (a.high > 0.2) sound(0.25); a.done(); } } } }
   function draw(now) { move(now); x.setTransform(1, 0, 0, 1, 0, 0); x.clearRect(0, 0, canvas.width, canvas.height); if (cloth?.width && cloth.height) x.drawImage(cloth, 0, 0); x.scale(k, k); const l = [...dice].filter((d) => (d.alpha ?? 1) > 0).sort((a, b) => b.p[1] - a.p[1]); x.save(); x.beginPath(); x.rect(0, top, 1e4, 1e4); x.clip(); for (const d of l) shadow(d); x.restore(); for (const d of l) die(d); }
@@ -76,6 +85,9 @@ export function makeTable(canvas, { sound = () => {} } = {}) {
     make: (def, p, face = 0, twist = 0) => ({ def, p: [p[0], p[1], 0.5], m: lying(face, twist), face, scale: 1, alpha: 1 }),
     // Both return a promise that is kept when the die lies still.
     throw(d, face, to, { wait = 0, calm = false } = {}) { d.face = face; d.ring = false; d.scale = d.scale || 1; if (calm) { d.p = [to[0], to[1], 0.5 * d.scale]; d.m = lying(face, (Math.random() - 0.5) * 0.3); d.alpha = 1; return new Promise((r) => setTimeout(r, 250)); } const t = tumble(face); if (wait) d.alpha = d.alpha ?? 1; return new Promise((done) => { d.act?.done(); d.act = { frames: t.frames, hits: t.hits, start: performance.now() + wait * 1000, to: [to[0], to[1], 0], done }; }); },
+    // A flat sheet of paper that folds itself into the die.
+    unfolded(d, scale) { d.sheet = fold(0); d.folded = 0; d.scale = scale; d.m = lying(0); d.face = 0; d.alpha = 1; d.p[2] = -0.5 * scale; },
+    foldUp(d, { scale = 1, long = 1.1, wait = 0 } = {}) { return new Promise((done) => { d.act = { fold: true, s0: d.scale, s1: scale, long, twist: (Math.random() - 0.5) * 0.3, start: performance.now() + wait * 1000, done, from: null, to: [...d.p] }; }); },
     hop(d, to, { scale = d.scale, high = 0.9, long = 0.5, wait = 0, turn = 0, face = d.face, calm = false } = {}) { d.face = face; const m1 = lying(face), p = [to[0], to[1], 0.5 * scale]; if (calm) { d.p = p; d.scale = scale; d.m = m1; return Promise.resolve(); } return new Promise((done) => { d.act?.done(); d.act = { from: d.p, to: p, m0: d.m, m1, s0: d.scale, s1: scale, high, long, turn, start: performance.now() + wait * 1000, done }; }); },
   };
 }

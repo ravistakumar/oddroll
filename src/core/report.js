@@ -30,7 +30,7 @@ export function judge(r) {
   if (g.endless) { problems.push(`Every ${r.win.by === "rounds" ? "round" : "game"} ends in a tie, and a tie is played again, so this never ends. Change the dice or the scoring.`); return out(); }
   const ring = duel && findRing(duel), pct = g.win.map(toNumber), tie = toNumber(g.tie), n = players.length;
   if (tie > 0.5) problems.push(`Too many ties: nobody wins ${full(g.tie)}. Set "ties" to a player's name${r.play === "roll" || r.play === "pick" ? ' or "again"' : ""}, or change the dice.`);
-  pct.forEach((p, i) => { if (p < 0.1 && tie <= 0.5) problems.push(`"${players[i]}" has almost no hope: ${winsText(players[i], g.win[i])}${r.play === "roll" ? "" : ", even with the best play"}. Give this player better dice or an easier way to win.`); });
+  pct.forEach((p, i) => { if (p < 0.1 && tie <= 0.5 && !r.claims.includes("rigged")) problems.push(`"${players[i]}" has almost no hope: ${winsText(players[i], g.win[i])}${r.play === "roll" ? "" : ", even with the best play"}. Give this player better dice or an easier way to win.`); });
 
   // Bonuses that can't happen.
   const hands = r.play === "pick" ? r.dice.map((d) => diceOf(r, [d.name])) : r.players.map((p) => diceOf(r, p.rolls));
@@ -58,6 +58,7 @@ export function judge(r) {
   for (const c of r.claims) {
     if (c === "fair" && !g.win.every((f) => half(f, g.win[0]))) problems.push(`The recipe says the game is fair, but it isn't: ${truth}.`);
     if (c === "nearly fair" && gap > 0.05) problems.push(`The recipe says the game is nearly fair, but the players are ${(gap * 100).toFixed(1)} points apart: ${truth}. Nearly fair means at most 5 points apart.`);
+    if (c === "rigged" && Math.min(...pct) >= 0.1) problems.push(`The recipe says the dice are rigged, but everyone has a real chance: ${truth}. Leave that claim out.`);
     if (c.favors) { const i = players.indexOf(c.favors); if (pct.some((p, j) => j !== i && p >= pct[i])) problems.push(`The recipe says the game favors "${c.favors}", but it doesn't: ${truth}.`); }
     if (c.chance) { const i = players.indexOf(c.chance[0]), [a, b] = c.chance[1].split("/").map(BigInt); if (!half(frac(a, b), g.win[i])) problems.push(`The recipe says "${c.chance[0]}" wins ${a} out of ${b}, but really ${winsText(c.chance[0], g.win[i])}.`); }
     if (c.beats) { const [i, j] = c.beats.map((d) => ids.indexOf(d)), o = i !== j && duel?.[i][j]; if (!o) problems.push("A die can't beat itself. Name two different dice in that claim."); else if (o.win <= o.lose) problems.push(`The recipe says "${ids[i]}" beats "${ids[j]}", but it wins only ${o.win} out of ${o.of} and loses ${o.lose}.`); }

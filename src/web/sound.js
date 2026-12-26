@@ -16,6 +16,7 @@ export function knock(loud = 0.5) {
   g.gain.setValueAtTime(0.9 * loud ** 0.7, t); g.gain.exponentialRampToValueAtTime(0.0005, t + 0.05 + loud * 0.05); s.connect(f).connect(g).connect(out); s.start(t, Math.random() * 0.1, 0.12); tone(150 + Math.random() * 60, 0.5 * loud, 0.09, { to: 80 });
 }
 export function bean(n = 0) { if (ctx) { tone(700 + n * 90, 0.22, 0.12, { type: "triangle" }); tone(1500 + n * 120, 0.07, 0.07, { wait: 0.02 }); } }
+export function snip(up = 0) { if (ctx) { knock(0.12); tone(520 + up * 60, 0.09, 0.07, { type: "triangle" }); } }
 export function win() { if (ctx) [523, 659, 784, 1047].forEach((f, i) => tone(f, 0.24, 0.5, { type: "triangle", wait: i * 0.09 })); }
 export function lose() { if (ctx) [392, 370, 349, 262].forEach((f, i) => tone(f, 0.24, i === 3 ? 0.7 : 0.22, { type: "triangle", wait: i * 0.17 })); }
 export function bust() { if (ctx) { tone(300, 0.3, 0.5, { to: 70, type: "sawtooth" }); knock(1); } }
