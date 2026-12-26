@@ -198,7 +198,7 @@ const travel = trip({ shelf: mine, say: toast, request, answer: (t) => { $("answ
 $("fix").onclick = () => travel.leave(chatter() ? request() : failed ? fixPrompt(problems, failed) : fixPrompt(problems, game.r, oddsLines(game.r, game.rep)));
 const bare = () => history.replaceState(null, "", location.pathname + location.search);
 let typing; const topOf = () => scrollTo({ top: 0, behavior: calm ? "auto" : "smooth" });
-function readAnswer() { clearTimeout(typing); if (!$("answer").value.trim()) { failed = null; trouble("", []); return; } if (open($("answer").value, { fresh: true })) { bare(); travel.home(); if (!problems.length) { keepIt(); topOf(); } else toast("Almost. Copy the fix request for your AI."); } }
+function readAnswer() { clearTimeout(typing); if (!$("answer").value.trim()) { failed = null; trouble("", []); return; } if (travel.own($("answer").value)) return; if (open($("answer").value, { fresh: true })) { bare(); travel.home(); if (!problems.length) { keepIt(); topOf(); } else toast("Almost. Copy the fix request for your AI."); } }
 $("answer").addEventListener("paste", () => setTimeout(readAnswer)); $("answer").addEventListener("input", (e) => { clearTimeout(typing); if (e.inputType !== "insertFromPaste") typing = setTimeout(readAnswer, 700); });
 const VOL = (d) => `<svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path d="${d}"/></svg>`, ON = VOL("M16.5 8.5a5 5 0 0 1 0 7M19 6a8.500 8.500 0 0 1 0 12"), OFF = VOL("m17 9 5 6m0-6-5 6");
 $("sound").innerHTML = ON; $("sound").onclick = () => { wake(); const m = !isMuted(); mute(m); $("sound").innerHTML = m ? OFF : ON; $("sound").setAttribute("aria-label", m ? "Turn the sound on" : "Turn the sound off"); };
