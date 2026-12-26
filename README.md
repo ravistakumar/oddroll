@@ -1,6 +1,6 @@
 # oddroll
 
-**Ask any AI for strange dice and the game that goes with them, with the true odds.**
+**Make strange dice or ask any AI for some, with a game to play and the true odds.**
 
 **[Open oddroll](https://ravistakumar.github.io/oddroll/)** on your phone or computer. Nothing to install, no account.
 
@@ -17,13 +17,13 @@ A raccoon that steals Grandma's pies. A dice game about your class trip. A fair 
 ## Make one
 
 1. [Open oddroll](https://ravistakumar.github.io/oddroll/).
-2. Say what your game is about and press **Copy it for my AI**. Paste that into ChatGPT, Claude, Gemini or any other chatbot. The answer looks like code. That is right: copy all of it.
-3. Paste the answer back. If the odds don't match what your AI promised, press **Copy a fix request for my AI** and paste it into the same chat.
+2. Press **Make your own dice** and change any face or color. The odds count again on every tap. Then press **Play the cat**. No AI needed.
+3. Or say what your game is about and press **ChatGPT**, **Claude** or **Gemini**. That copies your request and opens the chat. Paste it there and send it. The answer looks like code. That is right: copy all of it, come back and press **Paste the answer**. If the odds don't match what your AI promised, press **Copy a fix request for my AI** and paste it into the same chat.
 4. Play against the cat. Then press **Print the dice**. The rules come with them.
 
 The whole app is one file, so you can also keep it: open [`oddroll.html`](oddroll.html) here on GitHub, press the download button, and open the saved file. It works offline.
 
-oddroll itself sends nothing anywhere: the only thing that sees your idea is the chatbot you paste it into.
+oddroll itself sends nothing anywhere: the only thing that sees your idea is the chatbot you paste it into. Your wish, your last 12 dice games and half-made dice are kept in your own browser, and one button forgets them.
 
 ![A polite cat in a bow tie offers four strange dice. You pick one, the cat picks another and wins. The page shows that the dice beat each other in a loop, catches a game that claims to be fair but isn't, and prints dice to cut out](docs/demo.gif)
 
