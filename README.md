@@ -4,9 +4,9 @@
 
 **[Open oddroll](https://ravistakumar.github.io/oddroll/)** on your phone or computer. Nothing to install, no account.
 
-[![Someone types an idea into oddroll, copies it for their AI, and the AI writes a small recipe. They paste the recipe back, and a dice game appears on a checkered tablecloth, with its true odds. Then the printed sheet slides in.](docs/film.gif)](docs/film.mp4)
+[![Four strange dice and a cat. Someone changes two faces of a die, the odds count again, and they play the cat with it. Then they type an idea about cats and biscuits, tap their AI, copy its answer and paste it back, and a new dice game appears with its true odds. At the end, the printed sheet slides in.](docs/film.gif)](docs/film.mp4)
 
-<sub>26 seconds, no sound. [Sharper video](docs/film.mp4). The page is real. The chat is a mock-up, and its answer is [one of the examples](examples/dog.json).</sub>
+<sub>42 seconds, no sound. [Sharper video](docs/film.mp4). The page is real. The chat is a mock-up, and its answer is [one of the examples](examples/dog.json).</sub>
 
 In the first game on the page, you pick any die you like. The cat politely takes another one, and wins 64 games out of 81. Whichever die you pick, one of the others beats it.
 
@@ -18,14 +18,13 @@ A raccoon that steals Grandma's pies. A dice game about your class trip. A fair 
 
 1. [Open oddroll](https://ravistakumar.github.io/oddroll/).
 2. Press **Make your own dice** and change any face or color. The odds count again on every tap. Then press **Play the cat**. No AI needed.
-3. Or say what your game is about and press **ChatGPT**, **Claude** or **Gemini**. That copies your request and opens the chat. Paste it there and send it. The answer looks like code. That is right: copy all of it, come back and press **Paste the answer**. If the odds don't match what your AI promised, press **Copy a fix request for my AI** and paste it into the same chat.
-4. Play against the cat. Then press **Print the dice**. The rules come with them.
+3. Or say what your game is about and press **ChatGPT**, **Claude** or **Gemini**. That copies your request and opens the chat. Paste it there and send it.
+4. The answer looks like code. That is right: copy all of it, come back and press **Paste the answer**. If the odds don't match what your AI promised, press **Copy a fix request for my AI** and paste it into the same chat.
+5. Play against the cat. Then press **Print the dice**. The rules come with them.
 
 The whole app is one file, so you can also keep it: open [`oddroll.html`](oddroll.html) here on GitHub, press the download button, and open the saved file. It works offline.
 
 oddroll itself sends nothing anywhere: the only thing that sees your idea is the chatbot you paste it into. Your wish, your last 12 dice games and half-made dice are kept in your own browser, and one button forgets them.
-
-![A polite cat in a bow tie offers four strange dice. You pick one, the cat picks another and wins. The page shows that the dice beat each other in a loop, catches a game that claims to be fair but isn't, and prints dice to cut out](docs/demo.gif)
 
 ## How it works
 
