@@ -8,7 +8,7 @@ import { CELLS } from "../core/net.js";
 import { faceArt, INK, PAPER, svgFace, SYMBOLS } from "../core/faces.js";
 import { bean as beanIcon, COLORS, drawing, el, facts, icon, sheets } from "./show.js";
 import { wake, mute, isMuted, knock, bean, win, lose, bust, snip } from "./sound.js";
-import { send, shelfOf, trip } from "./trip.js";
+import { send, shelfOf, chatTrip } from "./trip.js";
 import { EXAMPLES } from "./examples.js";
 
 const $ = (id) => document.getElementById(id), online = location.protocol.startsWith("http"), calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -194,11 +194,11 @@ function fit() { const b = $("paper").querySelector(".rules"); if (!b) return; f
 const mode = () => document.querySelector("[name=mode]:checked").value, hints = { new: "Grandma and the raccoon who steals her pies", change: "Make it for three players, and a bit crueller" };
 document.querySelectorAll("[name=mode]").forEach((b) => (b.onchange = () => { $("wish").placeholder = hints[mode()]; })); $("wish").placeholder = hints.new;
 const request = () => (mode() === "change" && game ? changePrompt($("wish").value, game.r) : chatPrompt($("wish").value));
-const travel = trip({ shelf: mine, say: toast, request, answer: (t) => { $("answer").value = t; readAnswer(); if (problems.length) $("trouble").scrollIntoView({ block: "center" }); } });
+const travel = chatTrip({ shelf: mine, say: toast, request, answer: (t) => { $("answer").value = t; readAnswer(); if (problems.length) $("trouble").scrollIntoView({ block: "center" }); } });
 $("fix").onclick = () => travel.leave(chatter() ? request() : failed ? fixPrompt(problems, failed) : fixPrompt(problems, game.r, oddsLines(game.r, game.rep)));
 const bare = () => history.replaceState(null, "", location.pathname + location.search);
 let typing; const topOf = () => scrollTo({ top: 0, behavior: calm ? "auto" : "smooth" });
-function readAnswer() { clearTimeout(typing); if (!$("answer").value.trim()) { failed = null; trouble("", []); return; } if (travel.own($("answer").value)) return; if (open($("answer").value, { fresh: true })) { bare(); travel.home(); if (!problems.length) { keepIt(); topOf(); } else toast("Almost. Copy the fix request for your AI."); } }
+function readAnswer() { clearTimeout(typing); if (!$("answer").value.trim()) { failed = null; trouble("", []); return; } if (travel.own($("answer").value)) return; if (open($("answer").value, { fresh: true })) { bare(); travel.home(!problems.length); if (!problems.length) { keepIt(); topOf(); } else toast("Almost. Copy the fix request for your AI."); } }
 $("answer").addEventListener("paste", () => setTimeout(readAnswer)); $("answer").addEventListener("input", (e) => { clearTimeout(typing); if (e.inputType !== "insertFromPaste") typing = setTimeout(readAnswer, 700); });
 const VOL = (d) => `<svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path d="${d}"/></svg>`, ON = VOL("M16.5 8.5a5 5 0 0 1 0 7M19 6a8.500 8.500 0 0 1 0 12"), OFF = VOL("m17 9 5 6m0-6-5 6");
 $("sound").innerHTML = ON; $("sound").onclick = () => { wake(); const m = !isMuted(); mute(m); $("sound").innerHTML = m ? OFF : ON; $("sound").setAttribute("aria-label", m ? "Turn the sound on" : "Turn the sound off"); };
@@ -259,7 +259,7 @@ function showBench(moved = false) {
   $("play").disabled = now.rep.problems.length > 0; if (!moved) say(bench.touched || now.key !== "fair" ? now.says : "Perfectly fair. Perfectly dull. Tap a face and change it.", now.mood);
 }
 function workbench(r) {
-  bench = r && { r, die: 0, face: 0, touched: false }; document.body.classList.toggle("making", !!r); $("bench").hidden = !r; for (const e of [$("shelf"), $("steps"), $("back")]) e.inert = !!r; if (!r) { layout(); return; }
+  bench = r && { r, die: 0, face: 0, touched: false }; document.body.classList.toggle("making", !!r); $("bench").hidden = !r; for (const e of [$("shelf"), $("steps"), $("welcome")]) e.inert = !!r; if (!r) { layout(); return; }
   run++; quiet(); cards(); truth(false); view.set([]); layout(); showBench(); scrollTo({ top: 0 }); faces[0][0].focus({ preventScroll: true });
 }
 const leave = () => { workbench(null); start(); $("make").focus({ preventScroll: true }); };

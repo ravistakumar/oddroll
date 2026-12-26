@@ -37,7 +37,7 @@ textarea { font: inherit; color: var(--ink); width: 100%; border: 2px solid #b58
 #chart { display: block; width: 100%; margin-top: 10px; } #tally { font-variant-numeric: tabular-nums; font-size: 15px; min-height: 44px; }
 #toast { position: fixed; left: 50%; bottom: 24px; opacity: 0; pointer-events: none; transform: translate(-50%, 16px); background: var(--ink); color: #fff; padding: 12px 20px; border-radius: 6px; font-weight: 700; transition: transform .25s, opacity .25s; max-width: calc(100vw - 32px); z-index: 9; } .away #toast { bottom: 96px; } #toast.on { opacity: 1; transform: translate(-50%, 0); }
 
-#back { position: sticky; bottom: 0; z-index: 4; display: flex; justify-content: center; align-items: center; gap: 10px; background: #ffe08a; padding: 9px 16px; border-top: 2.5px solid var(--ink); } #back p { line-height: 1.25; } #back button { flex: none; background: var(--ink); color: var(--paper); } #back #later { background: none; border: 0; color: var(--ink); width: 44px; padding: 0; } .making #back { display: none; }
+#welcome { position: sticky; bottom: 0; z-index: 4; display: flex; justify-content: center; align-items: center; gap: 10px; background: #ffe08a; padding: 9px 16px; border-top: 2.5px solid var(--ink); } #welcome p { line-height: 1.25; } #welcome button { flex: none; background: var(--ink); color: var(--paper); } #welcome #later { background: none; border: 0; color: var(--ink); width: 44px; padding: 0; } .making #welcome { display: none; }
 [data-mood=shock] #open { animation: none; transform: scale(1.16); } [data-mood=shock] #smile { visibility: hidden; } [data-mood=shock] #frown { visibility: visible; } [data-mood=shock] #cat { transform: translateY(-8px) scale(1.03); }
 
 /* The workbench: two dice laid out flat, so that every face can be touched. */
@@ -63,7 +63,7 @@ textarea { font: inherit; color: var(--ink); width: 100%; border: 2px solid #b58
   .making #room { height: max(650px, 100svh); } #bench { --f: min(60px, calc((100vw - 34px) / 6), calc((max(650px, 100svh) - 474px) / 4)); top: 98px; grid-template: "balance balance" auto "a b" auto "pick pick" auto "done done" auto / auto auto; gap: 9px 10px; padding: 8px 10px calc(10px + env(safe-area-inset-bottom)); align-content: space-evenly; justify-content: space-evenly; } .net { justify-self: center; }
   #balance { padding: 6px 12px; } #balance p { font-size: 17px; } #balance .bar { height: 16px; margin: 3px 0; } #balance small { font-size: 13px; } #balance small span:first-child { display: none; }
   #pick { width: calc(100vw - 20px); padding: 8px; gap: 6px; } #numbers, #pictures { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin: 0 -8px; padding: 0 8px; } #paints { justify-content: space-between; gap: 0; } #pick #paints button { width: 44px; height: 44px; } #worth .round { width: 44px; height: 44px; min-height: 44px; } #done { gap: 6px; } #done button { padding: 8px 9px; font-size: 15px; white-space: nowrap; } #done #play { font-size: 16px; }
-  #back { padding: 8px 6px 8px 14px; } #back p { flex: 1; font-size: 15px; }
+  #welcome { padding: 8px 6px 8px 14px; } #welcome p { flex: 1; font-size: 15px; }
   .card { width: 150px; padding: 7px 10px 8px; } .card strong { font-size: 15px; } .card .beans svg { width: 20px; height: 20px; } .card.slim { width: 112px; } #controls { bottom: 14px; gap: 8px; } #moves { gap: 8px; } #controls button { padding: 8px 11px; font-size: 15px; white-space: nowrap; } #moves .main { font-size: 17px; padding: 8px 16px; } #controls .round { padding: 10px; } #spots span { font-size: 15px; padding: 2px 8px; }
   #controls { flex-wrap: wrap; } #moves:not(:empty) { width: 100%; justify-content: center; }
   #truth { position: fixed; top: 8svh; width: 100%; box-shadow: 0 -8px 0 rgba(51, 16, 47, .2); animation-name: rise; z-index: 8; } @keyframes rise { from { transform: translateY(100%); } }
@@ -82,3 +82,5 @@ textarea { font: inherit; color: var(--ink); width: 100%; border: 2px solid #b58
   html, body { background: #fff; } body > :not(#paper) { display: none !important; } #paper { position: static; visibility: visible; width: auto; height: auto; overflow: visible; }
   .sheet { margin: 10mm auto 0; break-after: page; break-inside: avoid; } .sheet:last-child { break-after: auto; } * { animation: none !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 }
+/* the trip to a chatbot: the copied line, and nothing on top of a new creation or an error */
+.ask.told { font-weight: 800; border-left: 4px solid currentColor; padding-left: 10px; } .landed #toast { visibility: hidden; } body:has(#trouble:not([hidden])) #welcome { display: none; } @media print { #welcome { display: none !important; } }
