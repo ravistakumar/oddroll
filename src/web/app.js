@@ -14,7 +14,7 @@ import { EXAMPLES } from "./examples.js";
 const $ = (id) => document.getElementById(id), online = location.protocol.startsWith("http"), calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const view = makeTable($("table"), { sound: knock }), small = () => innerWidth <= 820;
 let game = null, problems = [], failed = null, link = "", run = 0, spots = [], losses = 0, shown = false, racing = 0, bench = null;
-const mine = shelfOf("oddroll"), chatter = () => typeof failed === "string" && !failed.includes("{"); // ordinary chat text, not a recipe
+const mine = shelfOf("oddroll"), chatter = () => typeof failed === "string" && !/\{\s*["\u201c\u201d]/.test(failed); // ordinary chat text, not a recipe
 
 function toast(message) { $("toast").textContent = message; $("toast").classList.add("on"); clearTimeout(toast.timer); toast.timer = setTimeout(() => $("toast").classList.remove("on"), 3200); }
 function trouble(title, list, { fixable = true } = {}) {

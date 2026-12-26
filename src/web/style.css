@@ -84,3 +84,10 @@ textarea { font: inherit; color: var(--ink); width: 100%; border: 2px solid #b58
 }
 /* the trip to a chatbot: the copied line, and nothing on top of a new creation or an error */
 .ask.told { font-weight: 800; border-left: 4px solid currentColor; padding-left: 10px; } .landed #toast { visibility: hidden; } body:has(#trouble:not([hidden])) #welcome { display: none; } @media print { #welcome { display: none !important; } }
+/* small phones: the words of the bar get a line of their own */
+@media (max-width: 374px) { #welcome { flex-wrap: wrap; } #welcome p { flex: 1 1 calc(100% - 70px); order: 1; } #welcome #later { order: 2; } #welcome [data-paste] { order: 3; flex: 1 1 100%; } }
+@media (max-width: 389px) {
+  #bench { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } #pick #paints button { width: calc((100vw - 44px) / 8); max-width: 44px; height: calc((100vw - 44px) / 8); } #done { gap: 4px; } #done button { padding: 8px 6px; font-size: 14px; } #done #play { font-size: 15px; } #done .round { width: 44px; min-height: 44px; height: 44px; } #worth p { min-width: 0; flex: 1; } #balance { min-width: 0; }
+  #controls { gap: 6px; padding: 0 6px; } #controls button { padding: 8px; font-size: 14px; } #moves .main { font-size: 16px; padding: 8px 12px; }
+}
+@media (max-width: 345px) { .making #room { height: max(710px, 100svh); } #balance p { font-size: 15px; } #balance small { font-size: 12.5px; } #done button { font-size: 13px; padding: 8px 5px; } #done #play { font-size: 14px; } }
